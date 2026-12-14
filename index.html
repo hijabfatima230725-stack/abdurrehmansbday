@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation: Find the Girl Who Loves You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --gold: #f5c76b;
+  --cyan: #55e6e6;
+  --pink: #ff72a8;
+  --dark: #090d19;
+  --panel: #151d30;
+  --muted: #aab5cc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--dark);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+header {
+  padding: 24px 5%;
+  background: linear-gradient(90deg,#11182b,#20243b,#11182b);
+  border-bottom: 1px solid #39415a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.status {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.hero {
+  text-align: center;
+  padding: 42px 15px 25px;
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(24px,5vw,43px);
+  line-height: 1.3;
+  color: var(--gold);
+  text-shadow: 0 0 22px #f5c76b55;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 560px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid #343d55;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-family: Orbitron;
+  font-size: 19px;
+  margin-top: 7px;
+}
+
+.section-title {
+  max-width: 1100px;
+  margin: 35px auto 14px;
+  padding: 0 20px;
+  font-family: Orbitron;
+  font-size: 14px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.city {
+  position: relative;
+  max-width: 1100px;
+  min-height: 530px;
+  margin: auto;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid #343d55;
+  border-radius: 20px;
+  background-color: #111a25;
+  background-image:
+    linear-gradient(90deg,transparent 48%,#263342 49%,#263342 51%,transparent 52%),
+    linear-gradient(transparent 48%,#263342 49%,#263342 51%,transparent 52%),
+    linear-gradient(45deg,transparent 48%,#202d3b 49%,#202d3b 51%,transparent 52%);
+  background-size: 145px 145px,145px 145px,220px 220px;
+}
+
+.city::before {
+  content: "LOS HEARTS  •  EST. SBBM";
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  color: #77869b;
+  font-family: Orbitron;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.location {
+  background: #182438ed;
+  border: 1px solid #46536a;
+  border-radius: 15px;
+  min-height: 125px;
+  padding: 14px 8px;
+  text-align: center;
+  color: white;
+  transition: .2s;
+}
+
+.location:hover:not(:disabled) {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 0 20px #f5c76b33;
+}
+
+.location:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.location .emoji {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.location strong {
+  display: block;
+  font-size: 12px;
+}
+
+.location small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.location.done {
+  border-color: #40d9a0;
+}
+
+.location.done small { color: #40d9a0; }
+
+.location.final {
+  border-color: var(--pink);
+}
+
+.map-hint {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.progress-area {
+  max-width: 1100px;
+  margin: 22px auto;
+  padding: 0 20px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.progress-bar {
+  height: 9px;
+  background: #273147;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg,var(--cyan),var(--gold),var(--pink));
+  transition: .4s;
+}
+
+.intel {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.intel-box {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid #35425a;
+  border-radius: 14px;
+}
+
+.intel-box h3 {
+  font-family: Orbitron;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+#dialogue {
+  color: #d5dced;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  color: #657087;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* MISSION POPUP */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #050812eF;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.overlay.show { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 570px;
+  background: #151e32;
+  border: 1px solid #58617a;
+  border-radius: 20px;
+  padding: 27px;
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 0 60px #000b;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+}
+
+.modal-tag {
+  font-family: Orbitron;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+}
+
+.modal h2 {
+  color: var(--gold);
+  font-family: Orbitron;
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 14px 0;
+}
+
+.modal p {
+  color: #c0cadd;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.dialogue-box {
+  background: #202d43;
+  border-left: 3px solid var(--pink);
+  border-radius: 8px;
+  padding: 13px;
+  margin: 17px 0;
+  color: #f8dce8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.choice {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 13px;
+  background: #222e43;
+  color: white;
+  border: 1px solid #46546b;
+  border-radius: 9px;
+  margin: 9px 0;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: #303d54;
+}
+
+.choice.correct {
+  border-color: #43dda2;
+  color: #75efb8;
+}
+
+.choice.wrong {
+  border-color: #ff7188;
+  color: #ff9aaa;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: linear-gradient(90deg,#d6a847,#ffe09a);
+  color: #171421;
+  border: none;
+  border-radius: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+.main-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.feedback {
+  color: var(--cyan);
+  min-height: 25px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+.sequence-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sequence-item .choice { flex: 1; }
+
+.sequence-item button.move {
+  background: #293650;
+  color: var(--gold);
+  border: 1px solid #46546b;
+  border-radius: 7px;
+  padding: 10px;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.match-card {
+  background: #24334a;
+  color: white;
+  border: 1px solid #526078;
+  border-radius: 10px;
+  padding: 16px 7px;
+  font-size: 12px;
+  min-height: 65px;
+}
+
+.match-card.selected {
+  border-color: var(--gold);
+  background: #48506b;
+}
+
+.match-card.matched {
+  border-color: #40d9a0;
+  color: #77efb9;
+  opacity: .7;
+}
+
+.reward {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.trophy {
+  font-size: 80px;
+  filter: drop-shadow(0 0 20px #f5c76b);
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+.reward h2 {
+  font-size: 23px;
+  color: var(--gold);
+}
+
+.heart-message {
+  background: linear-gradient(145deg,#302039,#1c2941);
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #bd7298;
+  line-height: 2;
+  font-size: 13px;
+  color: #f8e8f0;
+  white-space: pre-line;
+}
+
+@media(max-width:650px) {
+  .city { min-height: auto; padding: 14px; }
+  .city-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .location { min-height: 115px; }
+  .dashboard { padding: 10px; gap: 7px; }
+  .stat { padding: 12px 4px; }
+  .stat strong { font-size: 15px; }
+  .modal { padding: 23px 17px; }
+  .logo { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">★ LOS HEARTS</div>
+  <div class="status">● CLASSIFIED OPERATION</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">CONFIDENTIAL MISSION FILE #001</div>
+  <h1>OPERATION:<br>FIND THE GIRL WHO LOVES YOU</h1>
+  <p>
+    Agent, your mission is to explore a mysterious city,
+    recover five classified memories and uncover the truth
+    behind one very suspicious love story.
+  </p>
+</section>
+
+<section class="dashboard">
+  <div class="stat">
+    <small>MISSIONS COMPLETED</small>
+    <strong id="completed">0 / 5</strong>
+  </div>
+  <div class="stat">
+    <small>CHALLENGES WON</small>
+    <strong id="challenges">0 / 3</strong>
+  </div>
+  <div class="stat">
+    <small>AGENT STATUS</small>
+    <strong id="agent">ACTIVE</strong>
+  </div>
+</section>
+
+<div class="section-title">▸ CITY MAP / MISSION LOCATIONS</div>
+
+<section class="city">
+  <div class="city-grid">
+
+    <button class="location" id="loc0" onclick="openMission(0)">
+      <span class="emoji">🏢</span>
+      <strong>SBBM HQ</strong>
+      <small>THE BEGINNING</small>
+    </button>
+
+    <button class="location" id="loc1" disabled onclick="openMission(1)">
+      <span class="emoji">⌚</span>
+      <strong>THE BRACELET HEIST</strong>
+      <small>MEMORY CHALLENGE 01</small>
+    </button>
+
+    <button class="location" id="loc2" disabled onclick="openMission(2)">
+      <span class="emoji">🌆</span>
+      <strong>FIRST EVENT BOULEVARD</strong>
+      <small>MEMORY CHALLENGE 02</small>
+    </button>
+
+    <button class="location" id="loc3" disabled onclick="openMission(3)">
+      <span class="emoji">🏡</span>
+      <strong>THE SAFE HAVEN</strong>
+      <small>MEMORY CHALLENGE 03</small>
+    </button>
+
+    <button class="location final" id="loc4" disabled onclick="openMission(4)">
+      <span class="emoji">❤️</span>
+      <strong>THE HEART OF THE CITY</strong>
+      <small>FINAL DESTINATION</small>
+    </button>
+
+  </div>
+
+  <div class="map-hint">
+    🔒 Locked locations require mission completion.
+    Select an unlocked location to begin.
+  </div>
+</section>
+
+<section class="progress-area">
+  <div class="progress-label">
+    <span>OVERALL MISSION PROGRESS</span>
+    <span id="percent">0%</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+</section>
+
+<section class="intel">
+  <div class="intel-box">
+    <h3>📡 INCOMING TRANSMISSION</h3>
+    <div id="dialogue">
+      System: Welcome, Agent. Your mission is waiting.
+      Five destinations. Three challenges. One secret.
+    </div>
+  </div>
+</section>
+
+<footer>
+  LOS HEARTS CITY • ALL RIGHTS RESERVED BY LOVE
+  <br><br>
+  THIS IS A FICTIONAL GAME. NOT AN OFFICIAL GTA PRODUCT.
+</footer>
+
+<!-- MISSION WINDOW -->
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="missionContent"></div>
+  </div>
+</div>
+
+<script>
+
+/* ======================================
+   PERSONALIZATION SETTINGS
+   CHANGE THESE NAMES IF YOU WANT!
+====================================== */
+
+const GIRL = "HIJABOO";
+const BOY = "ABDURREHMAN";
+
+/* ======================================
+   GAME PROGRESS
+====================================== */
+
+let completed = [false,false,false,false,false];
+let challengeWon = [false,false,false];
+let selectedMatch = null;
+let matchedPairs = [];
+let sequence = [];
+let currentSequence = [];
+let answerLocked = false;
+
+const locations = [
+  "SBBM Headquarters",
+  "The Bracelet Heist",
+  "First Event Boulevard",
+  "The Safe Haven",
+  "The Heart of the City"
+];
+
+function updateGame() {
+  let total = completed.filter(Boolean).length;
+  let wins = challengeWon.filter(Boolean).length;
+  let percentage = Math.round(total / 5 * 100);
+
+  document.getElementById("completed").textContent = total + " / 5";
+  document.getElementById("challenges").textContent = wins + " / 3";
+  document.getElementById("percent").textContent = percentage + "%";
+  document.getElementById("progress").style.width = percentage + "%";
+
+  document.getElementById("agent").textContent =
+    total === 5 ? "LEGEND" : "ACTIVE";
+
+  for(let i=0;i<5;i++) {
+    const btn = document.getElementById("loc"+i);
+    btn.disabled = i > 0 && !completed[i-1];
+
+    btn.classList.toggle("done",completed[i]);
+
+    const small = btn.querySelector("small");
+
+    if(completed[i]) {
+      small.textContent = "✓ COMPLETED";
+    } else if(btn.disabled) {
+      small.textContent = "🔒 LOCKED";
+    } else {
+      small.textContent = i===4 ? "FINAL DESTINATION" : "MISSION AVAILABLE";
+    }
+  }
+}
+
+function openModal() {
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function show(content) {
+  document.getElementById("missionContent").innerHTML = content;
+  openModal();
+}
+
+function transmission(message) {
+  document.getElementById("dialogue").textContent = message;
+}
+
+(id) {
+  completed[id] = true;
+  updateGame();
+  closeModal();
+
+  transmission("MISSION COMPLETE: " + locations[id] +
+    ". New destination unlocked!");
+
+  if(id===4) {
+    document.getElementById("agent").textContent = "LEGEND";
+  }
+}
+
+function alreadyDone(id) {
+  if(completed[id]) {
+    show(`
+      <div class="modal-tag">MISSION RECORD</div>
+      <h2>ALREADY COMPLETED ✓</h2>
+      <p>Agent, you've already recovered this memory.
+      You can revisit the city and explore your progress.</p>
+      <button class="main-btn" onclfunction completeLocationick="closeModal()">RETURN TO CITY</button>
+    `);
+    return true;
+  }
+  return false;
+}
+
+/* ======================================
+   MISSION 1 - SBBM HEADQUARTERS
+====================================== */
+
+function missionOne() {
+  show(`
+    <div class="modal-tag">MISSION 01 / ORIGIN STORY</div>
+    <h2>THE BEGINNING OF EVERYTHING</h2>
+
+    <p>
+      Every great story begins somewhere.
+      This one began at a place called SBBM.
+    </p>
+
+    <div class="dialogue-box">
+      <b>${BOY}:</b> Wait. We actually met through SBBM?<br>
+      <b>${GIRL}:</b> Yes. And guess who made the first move?<br>
+      <b>${BOY}:</b> ...Me?<br>
+      <b>${GIRL}:</b> Nice try. I PROPOSED. Remember that.
+    </div>
+
+    <p>
+      Two people. One organization. An unexpected story.
+      And a girl who apparently had no intention of waiting
+      for the boy to figure things out.
+    </p>
+
+    <p><b>OBJECTIVE:</b> Accept the origin story and unlock the next location.</p>
+
+    <button class="main-btn" onclick="completeLocation(0)">
+      ACCEPT MISSION ✓
+    </button>
+  `);
+
+  transmission("SBBM HQ: The story began here. Next stop: the bracelet incident.");
+}
+
+/* ======================================
+   MISSION 2 - BRACELET CHALLENGE
+====================================== */
+
+function missionTwo() {
+  if(alreadyDone(1)) return;
+
+  show(`
+    <div class="modal-tag">MISSION 02 / MEMORY CHALLENGE</div>
+    <h2>THE BRACELET HEIST ⌚</h2>
+
+    <p>
+      A valuable item has gone missing.
+      The suspect is believed to be a certain girl.
+    </p>
+
+    <div class="dialogue-box">
+      <b>${BOY}:</b> I have a question. Where is my bracelet?<br>
+      <b>${GIRL}:</b> Next question, please.
+    </div>
+
+    <p><b>QUESTION:</b> What did the girl do with his bracelet?</p>
+
+    <div id="answers">
+      <button class="choice" onclick="braceletAnswer(0)">A. She borrowed it forever.</button>
+      <button class="choice" onclick="braceletAnswer(1)">B. She gave it to the police.</button>
+      <button class="choice" onclick="braceletAnswer(2)">C. She took it from him.</button>
+      <button class="choice" onclick="braceletAnswer(3)">D. It mysteriously disappeared.</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  `);
+}
+
+function braceletAnswer(answer) {
+  if(answerLocked) return;
+
+  if(answer===2) {
+    answerLocked = true;
+    challengeWon[0] = true;
+
+    document.getElementById("feedback").textContent =
+      "CORRECT! THE SUSPECT HAS BEEN IDENTIFIED. 😂";
+
+    transmission("Bracelet recovered? No. Girl's innocence? Also questionable.");
+
+    document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+
+    setTimeout(()=>{
+      completeLocation(1);
+      answerLocked = false;
+    },1000);
+
+  } else {
+    document.getElementById("feedback").textContent =
+      "WRONG! Agent, you literally know what happened. Try again. 😂";
+  }
+
+  updateGame();
+}
+
+/* ======================================
+   MISSION 3 - FIRST EVENT
+====================================== */
+
+function missionThree() {
+  if(alreadyDone(2)) return;
+
+  sequence = [
+    "They met through SBBM.",
+    "The girl proposed.",
+    "They attended their first SBBM event.",
+    "They held hands for the first time.",
+    "They shared a secret hug."
+  ];
+
+  currentSequence = [2,0,4,1,3];
+
+  show(`
+    <div class="modal-tag">MISSION 03 / MEMORY CHALLENGE</div>
+    <h2>FIRST EVENT BOULEVARD 🌆</h2>
+
+    <p>
+      Agent, your next task is to reconstruct the story.
+      Arrange the events in their correct order using
+      the up and down arrows.
+    </p>
+
+    <div class="dialogue-box">
+      <b>${BOY}:</b> Why are we investigating our own memories?<br>
+      <b>${GIRL}:</b> Because apparently you need a refresher course.
+    </div>
+
+    <div id="sequenceList"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="main-btn" onclick="checkSequence()">
+      SUBMIT SEQUENCE
+    </button>
+  `);
+
+  renderSequence();
+}
+
+function renderSequence() {
+  const container = document.getElementById("sequenceList");
+
+  container.innerHTML = currentSequence.map((item,index)=>`
+    <div class="sequence-item">
+      <button class="choice" disabled>
+        ${index+1}. ${sequence[item]}
+      </button>
+      <button class="move" onclick="moveSequence(${index},-1)" ${index===0?"disabled":""}>↑</button>
+      <button class="move" onclick="moveSequence(${index},1)" ${index===4?"disabled":""}>↓</button>
+    </div>
+  `).join("");
+}
+
+function moveSequence(index,direction) {
+  let newIndex = index+direction;
+
+  if(newIndex<0 || newIndex>=currentSequence.length) return;
+
+  [currentSequence[index],currentSequence[newIndex]] =
+  [currentSequence[newIndex],currentSequence[index]];
+
+  renderSequence();
+}
+
+function checkSequence() {
+  const correct = [0,1,2,3,4];
+
+  if(currentSequence.every((value,index)=>value===correct[index])) {
+    challengeWon[1] = true;
+
+    document.getElementById("feedback").textContent =
+      "PERFECT! ALL MEMORIES RESTORED. ❤️";
+
+    transmission("First event memories recovered. Some moments really do stay forever.");
+
+    updateGame();
+
+    setTimeout(()=>completeLocation(2),1000);
+
+  } else {
+    document.getElementById("feedback").textContent =
+      "Not quite! Think about how the story started. Try rearranging the events.";
+  }
+}
+
+/* ======================================
+   MISSION 4 - SAFE HAVEN
+====================================== */
+
+function missionFour() {
+  if(alreadyDone(3)) return;
+
+  selectedMatch = null;
+  matchedPairs = [];
+
+  const pairs = [
+    ["DIFFICULT TIMES","HIS SUPPORT"],
+    ["EVERYDAY MOMENTS","SHARING EVERYTHING"],
+    ["TWO PEOPLE","A TEAM"]
+  ];
+
+  show(`
+    <div class="modal-tag">MISSION 04 / MEMORY CHALLENGE</div>
+    <h2>THE SAFE HAVEN 🏡</h2>
+
+    <p>
+      Not every important memory is about a special event.
+      Sometimes it's about someone staying beside you
+      when life becomes difficult.
+    </p>
+
+    <div class="dialogue-box">
+      <b>${GIRL}:</b> He supported me when things got difficult.<br>
+      <b>${BOY}:</b> And we share practically everything.<br>
+      <b>${GIRL}:</b> Exactly. Now let's see if you remember.
+    </div>
+
+    <p><b>CHALLENGE:</b> Match each memory with its meaning.</p>
+
+    <div class="match-grid" id="matchGrid">
+      <button class="match-card" onclick="selectMatch(0)">DIFFICULT TIMES</button>
+      <button class="match-card" onclick="selectMatch(3)">SHARING EVERYTHING</button>
+      <button class="match-card" onclick="selectMatch(2)">TWO PEOPLE</button>
+      <button class="match-card" onclick="selectMatch(1)">HIS SUPPORT</button>
+      <button class="match-card" onclick="selectMatch(4)">EVERYDAY MOMENTS</button>
+      <button class="match-card" onclick="selectMatch(5)">A TEAM</button>
+    </div>
+
+    <div class="feedback" id="feedback">
+      Matched: 0 / 3
+    </div>
+  `);
+
+  window.matchPairs = pairs;
+  window.matchSelected = null;
+}
+
+function selectMatch(index) {
+  const pairIndex = [0,1,2,0,1,2][index];
+  const isLeft = index < 3;
+  const card = document.querySelectorAll(".match-card")[index];
+
+  if(matchedPairs.includes(pairIndex) || card.classList.contains("selected")) return;
+
+  if(window.matchSelected===null) {
+    window.matchSelected = {index,pairIndex,isLeft};
+    card.classList.add("selected");
+    return;
+  }
+
+  const first = window.matchSelected;
+
+  if(first.isLeft===isLeft) {
+    document.querySelectorAll(".match-card").forEach(c=>c.classList.remove("selected"));
+    window.matchSelected = {index,pairIndex,isLeft};
+    card.classList.add("selected");
+    return;
+  }
+
+  if(first.pairIndex===pairIndex) {
+    matchedPairs.push(pairIndex);
+
+    const allCards = document.querySelectorAll(".match-card");
+    allCards[first.index].classList.remove("selected");
+    allCards[first.index].classList.add("matched");
+    card.classList.add("matched");
+
+    document.getElementById("feedback").textContent =
+      "Matched: " + matchedPairs.length + " / 3";
+
+    window.matchSelected = null;
+
+    if(matchedPairs.length===3) {
+      challengeWon[2] = true;
+      updateGame();
+
+      transmission("The Safe Haven is unlocked. The greatest memories are sometimes the simplest ones.");
+
+      document.getElementById("feedback").textContent =
+        "ALL PAIRS MATCHED! CHALLENGE COMPLETED. ❤️";
+
+      setTimeout(()=>completeLocation(3),1200);
+    }
+
+  } else {
+    document.getElementById("feedback").textContent =
+      "Not a match! Try again, Agent.";
+
+    document.querySelectorAll(".match-card").forEach(c=>c.classList.remove("selected"));
+
+    window.matchSelected = null;
+  }
+}
+
+/* ======================================
+   MISSION 5 - FINAL REWARD
+====================================== */
+
+function missionFive() {
+  if(alreadyDone(4)) return;
+
+  if(!challengeWon.every(Boolean)) return;
+
+  show(`
+    <div class="modal-tag">FINAL MISSION / CLASSIFIED</div>
+
+    <div class="reward">
+      <div class="trophy">🏆</div>
+
+      <h2>LEGENDARY BOYFRIEND ACHIEVEMENT</h2>
+
+      <p>
+        All missions completed.
+        All memories recovered.
+        One extraordinary agent identified.
+      </p>
+    </div>
+
+    <div class="heart-message">
+      You know what's funny?
+
+      We started with SBBM. Who would've thought that
+      a place where we first met would become the
+      beginning of so many memories? I love u sm abdurrehman mwahhh
+
+      From me proposing to you, to that bracelet I took,
+      to our first event, holding hands for the first time,
+      our secret hug, and those little hand-kissing moments.
+
+      I also remember how you stood beside me when
+      things weren't easy. Your support has meant more
+      than you probably realize.
+
+      We've shared so many things, but my favourite
+      thing will always be having someone with whom
+      I can share life's little moments.
+
+      This entire game was called:
+
+      OPERATION: FIND THE GIRL WHO LOVES YOU.
+
+      But here's the secret...
+
+      You never actually had to find her.
+
+      She was the one who created this entire mission
+      just to remind you how much you mean to her.
+
+      Thank you for being part of my story❤️
+
+      END OF MISSION.
+      BEGINNING OF ANOTHER ADVENTURE.
+    </div>
+
+    <button class="main-btn" onclick="completeLocation(4)">
+      CLAIM ACHIEVEMENT 🏆
+    </button>
+  `);
+
+  transmission("FINAL DESTINATION FOUND. A very special message awaits.");
+}
+
+/* ======================================
+   MISSION ROUTER
+====================================== */
+
+function openMission(id) {
+  if(id>0 && !completed[id-1]) return;
+
+  if(id===0) missionOne();
+  if(id===1) {
+    answerLocked=false;
+    missionTwo();
+  }
+  if(id===2) missionThree();
+  if(id===3) missionFour();
+  if(id===4) missionFive();
+}
+
+updateGame();
+
+</script>
+
+</body>
+</html>
